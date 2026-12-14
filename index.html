@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>介護きろく</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="介護きろく">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#2f7d6d">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- PDF作成用ライブラリ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>介護きろく</h1>
+    <button id="logoutBtn" class="link-btn" hidden>ログアウト</button>
+  </header>
+
+  <!-- ログイン画面 -->
+  <section id="loginView" class="view" hidden>
+    <div class="card center">
+      <p class="lead">Googleアカウントでログインしてください。</p>
+      <button id="loginBtn" class="btn primary big">Googleでログイン</button>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- 読み込み中 -->
+  <section id="loadingView" class="view">
+    <p class="center muted">読み込み中…</p>
+  </section>
+
+  <!-- メイン画面 -->
+  <main id="mainView" class="view" hidden>
+    <!-- 日付切り替え -->
+    <div class="datebar">
+      <button id="prevDay" class="btn icon" aria-label="前の日">◀</button>
+      <input type="date" id="dateInput">
+      <button id="nextDay" class="btn icon" aria-label="次の日">▶</button>
+      <button id="todayBtn" class="btn small">今日</button>
+    </div>
+
+    <!-- 入力 -->
+    <div class="card">
+      <textarea id="noteInput" rows="4" placeholder="マイクを押して話すか、ここに入力&#10;例：朝ごはん半分食べた。薬を飲んだ。"></textarea>
+      <div class="row">
+        <button id="micBtn" class="btn mic">🎤 話す</button>
+        <label class="time-label">時刻 <input type="time" id="timeInput"></label>
+      </div>
+      <p id="voiceMsg" class="msg muted"></p>
+      <div id="preview" class="preview" hidden></div>
+      <button id="addBtn" class="btn primary big">記録する</button>
+    </div>
+
+    <!-- 一覧 -->
+    <div class="card">
+      <h2 id="listTitle">今日の記録</h2>
+      <ul id="entryList" class="entries"></ul>
+      <p id="emptyMsg" class="muted" hidden>まだ記録がありません</p>
+    </div>
+
+    <!-- 書き出し -->
+    <details class="card">
+      <summary><h2>書き出し（病院・家族に渡す）</h2></summary>
+      <div class="row wrap">
+        <label>から <input type="date" id="fromDate"></label>
+        <label>まで <input type="date" id="toDate"></label>
+      </div>
+      <div class="row">
+        <button id="pdfBtn" class="btn">PDFを作る</button>
+        <button id="csvBtn" class="btn">CSV（Excel）を作る</button>
+      </div>
+      <p id="exportMsg" class="msg muted"></p>
+      <div id="exportReady" class="row" hidden>
+        <button id="shareBtn" class="btn primary">共有（LINEなど）</button>
+        <button id="downloadBtn" class="btn">保存</button>
+      </div>
+    </details>
+
+    <!-- 設定 -->
+    <details class="card">
+      <summary><h2>設定</h2></summary>
+      <label class="block">記録する相手の名前（PDFの見出しに入ります）
+        <input type="text" id="subjectName" placeholder="例：〇〇（祖母）">
+      </label>
+      <p class="muted small" id="accountInfo"></p>
+    </details>
+  </main>
+
+  <!-- 編集ダイアログ -->
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <h2>記録を直す</h2>
+      <div class="row wrap">
+        <label>日付 <input type="date" id="editDate" required></label>
+        <label>時刻 <input type="time" id="editTime" required></label>
+      </div>
+      <textarea id="editText" rows="3" required></textarea>
+      <div class="row">
+        <button type="button" id="deleteBtn" class="btn danger">削除</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn">やめる</button>
+        <button type="button" id="saveEditBtn" class="btn primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
